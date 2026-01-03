@@ -1,0 +1,175 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Módulo predeterminado",
+    "description": "",
+    "version": "1.0.0"
+  },
+  "tags": [],
+  "paths": {
+    "/mascotas": {
+      "get": {
+        "summary": "Obtener todas las mascotas",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": [
+                  {
+                    "id": 1,
+                    "nombre": "Kenji",
+                    "especie": "Gato",
+                    "fechaNacimiento": "2022-03-01",
+                    "propietario": "Mateo García"
+                  },
+                  {
+                    "id": 2,
+                    "nombre": "Bruno",
+                    "especie": "Perro",
+                    "fechaNacimiento": "2020-06-23",
+                    "propietario": "Mateo García"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "security": []
+      },
+      "post": {
+        "summary": "Crear Mascota",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "nombre": "Micha",
+                "especie": "gato",
+                "fechaNacimiento": "2021-11-07",
+                "propietario": "Mateo García"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "id": 3,
+                  "nombre": "Micha",
+                  "especie": "gato",
+                  "fechaNacimiento": "2021-11-07",
+                  "propietario": "Mateo García"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/mascotas/1": {
+      "get": {
+        "summary": "Obtener mascota por id",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "id": 1,
+                  "nombre": "Kenji",
+                  "especie": "Gato",
+                  "fechaNacimiento": "2022-03-01",
+                  "propietario": "Mateo García"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/mascotas/menores": {
+      "get": {
+        "summary": "Buscar mascotas por edad",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "edad",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "example": "4",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": [
+                  {
+                    "id": 1,
+                    "nombre": "Kenji",
+                    "especie": "Gato",
+                    "fechaNacimiento": "2022-03-01",
+                    "propietario": "Mateo García"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    }
+  },
+  "components": {
+    "schemas": {},
+    "responses": {},
+    "securitySchemes": {}
+  },
+  "servers": [],
+  "security": []
+}
